@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free Resume Builder and ATS Checker. Create ATS-friendly resumes and check your score instantly.">
+    <title>ResumePro | Builder & ATS Checker</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .mode-section { display: none; }
+        .active-mode { display: block; }
+    </style>
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="text-center mb-4">
+        <h1>ResumePro</h1>
+        <p class="text-muted">SEO-Optimized Resume Builder & ATS Checker</p>
+        <button class="btn btn-primary me-2" onclick="switchMode('builder')">Resume Builder Mode</button>
+        <button class="btn btn-secondary" onclick="switchMode('ats')">ATS Checker Mode</button>
+    </div>
+
+    <div id="builder" class="mode-section active-mode card p-4 shadow-sm">
+        <h3>Build Your Resume</h3>
+        <form action="/build" method="POST">
+            <div class="mb-3">
+                <label>Full Name</label>
+                <input type="text" name="name" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label>Email</label>
+                <input type="email" name="email" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label>Skills (comma separated)</label>
+                <input type="text" name="skills" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label>Experience</label>
+                <textarea name="experience" class="form-control" rows="4" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-success w-100">Download PDF</button>
+        </form>
+    </div>
+
+    <div id="ats" class="mode-section card p-4 shadow-sm">
+        <h3>ATS Checker</h3>
+        <form action="/check" method="POST" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label>Upload Resume (PDF only)</label>
+                <input type="file" name="resume_pdf" class="form-control" accept=".pdf" required>
+            </div>
+            <div class="mb-3">
+                <label>Target Job Description</label>
+                <textarea name="job_desc" class="form-control" rows="4" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-warning w-100">Calculate ATS Score</button>
+        </form>
+        
+        <div id="ats-results" class="mt-4">
+            </div>
+    </div>
+</div>
+
+<script>
+    function switchMode(mode) {
+        document.getElementById('builder').classList.remove('active-mode');
+        document.getElementById('ats').classList.remove('active-mode');
+        document.getElementById(mode).classList.add('active-mode');
+    }
+</script>
+</body>
+</html>
